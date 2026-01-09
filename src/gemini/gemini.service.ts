@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { GoogleGenAI } from '@google/genai';
 import { BasicPromptDto, OrthographyDto } from './dtos';
-import { basicPromptUseCase, orthographyCheckUseCase } from './use-cases';
+import { basicPromptStreamUseCase, basicPromptUseCase, orthographyCheckUseCase } from './use-cases';
 
 @Injectable()
 export class GeminiService {
@@ -9,6 +9,10 @@ export class GeminiService {
 
   async basicPrompt(basicPromptDto: BasicPromptDto) {
     return basicPromptUseCase(this.ai, basicPromptDto);
+  }
+
+  async basicPromptStream(basicPromptDto: BasicPromptDto) {
+    return basicPromptStreamUseCase(this.ai, basicPromptDto);
   }
 
   async orthographyCheck(orthographyDto: OrthographyDto) {
