@@ -3,7 +3,7 @@ import { FilesInterceptor } from '@nestjs/platform-express';
 import type { Response } from 'express';
 
 import { GeminiService } from './gemini.service';
-import { BasicPromptDto, ChatPromptDto, OrthographyDto } from './dtos';
+import { BasicPromptDto, ChatPromptDto, ImageGenerationDto, OrthographyDto } from './dtos';
 import { GenerateContentResponse } from '@google/genai';
 
 @Controller('gemini')
@@ -78,6 +78,23 @@ export class GeminiController {
       role: message.role,
       parts: message.parts?.map((part) => part.text).join(''),
     }));
+  }
+
+  @Post('image-generation')
+  @UseInterceptors(FilesInterceptor('files'))
+  async imageGeneration(
+    @Body() imageGenerationDto: ImageGenerationDto,
+    @UploadedFiles() files: Array<Express.Multer.File>,
+  ) {
+    imageGenerationDto.files = files;
+
+    const { imageUrl, text } =
+      await this.geminiService.imageGeneration(imageGenerationDto);
+
+    return {
+      imageUrl,
+      text,
+    };
   }
 
   @Post('/orthography-check')

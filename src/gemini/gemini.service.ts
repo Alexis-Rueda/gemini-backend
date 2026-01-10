@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { Content, GoogleGenAI } from '@google/genai';
-import { BasicPromptDto, ChatPromptDto, OrthographyDto } from './dtos';
-import { basicPromptStreamUseCase, basicPromptUseCase, chatPromptStreamUseCase, orthographyCheckUseCase } from './use-cases';
+import { BasicPromptDto, ChatPromptDto, ImageGenerationDto, OrthographyDto } from './dtos';
+import { basicPromptStreamUseCase, basicPromptUseCase, chatPromptStreamUseCase, imageGenerationUseCase, orthographyCheckUseCase } from './use-cases';
 
 @Injectable()
 export class GeminiService {
@@ -36,5 +36,9 @@ export class GeminiService {
 
   getChatHistory(chatId: string) {
     return structuredClone(this.chatHistory.get(chatId) ?? []);
+  }
+
+  imageGeneration(imageGenerationDto: ImageGenerationDto) {
+    return imageGenerationUseCase(this.ai, imageGenerationDto);
   }
 }
