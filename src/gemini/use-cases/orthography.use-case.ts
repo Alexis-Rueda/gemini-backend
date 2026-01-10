@@ -13,7 +13,7 @@ export const orthographyCheckUseCase = async (
 ) => {
 
     const {
-    model = 'gemini-2.0-flash',
+    model = 'gemini-3-flash-preview',
     systemInstruction = `
         Te serán proveídos textos en español con posibles errores ortográficos y gramaticales,
         Las palabras usadas deben de existir en el diccionario de la Real Academia Española,

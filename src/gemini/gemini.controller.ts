@@ -3,8 +3,9 @@ import { FilesInterceptor } from '@nestjs/platform-express';
 import type { Response } from 'express';
 
 import { GeminiService } from './gemini.service';
-import { BasicPromptDto, ChatPromptDto, ImageGenerationDto, OrthographyDto } from './dtos';
+import { BasicPromptDto, ChatPromptDto, ImageGenerationDto, OrthographyDto, PokemonHelperDto } from './dtos';
 import { GenerateContentResponse } from '@google/genai';
+import { TriviaQuestionDto } from './dtos/trivia-question.dto';
 
 @Controller('gemini')
 export class GeminiController {
@@ -29,7 +30,7 @@ export class GeminiController {
     return resultText;
   }
 
-  @Post('/basic-prompt')
+  @Post('basic-prompt')
   async basicPrompt(@Body() basicPromptDto: BasicPromptDto) {
     return this.geminiService.basicPrompt(basicPromptDto);
   }
@@ -97,8 +98,18 @@ export class GeminiController {
     };
   }
 
-  @Post('/orthography-check')
+  @Post('orthography-check')
   async orthographyCheck(@Body() orthographyDto: OrthographyDto) {
     return this.geminiService.orthographyCheck(orthographyDto);
+  }
+
+  @Post('pokemon-helper')
+  getPokemonHelp(@Body() pokemonHelperDto: PokemonHelperDto) {
+    return this.geminiService.getPokemonHelp(pokemonHelperDto);
+  }
+
+  @Get('trivia/question/:topic')
+  getTriviaQuestion(@Param() triviaQuestionDto: TriviaQuestionDto) {
+    return this.geminiService.getTriviaQuestion(triviaQuestionDto);
   }
 }

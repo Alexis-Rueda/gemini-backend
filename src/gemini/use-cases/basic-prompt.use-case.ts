@@ -12,7 +12,7 @@ export const basicPromptUseCase = async (
   options?: Options,
 ) => {
   const {
-    model = 'gemini-2.0-flash',
+    model = 'gemini-3-flash-preview',
     systemInstruction = `
       Responde únicamente en español 
       En formato markdown 

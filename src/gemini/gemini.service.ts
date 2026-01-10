@@ -1,7 +1,10 @@
 import { Injectable } from '@nestjs/common';
 import { Content, GoogleGenAI } from '@google/genai';
-import { BasicPromptDto, ChatPromptDto, ImageGenerationDto, OrthographyDto } from './dtos';
-import { basicPromptStreamUseCase, basicPromptUseCase, chatPromptStreamUseCase, imageGenerationUseCase, orthographyCheckUseCase } from './use-cases';
+import { BasicPromptDto, ChatPromptDto, ImageGenerationDto, OrthographyDto, PokemonHelperDto } from './dtos';
+import { basicPromptStreamUseCase, basicPromptUseCase, chatPromptStreamUseCase, 
+  getPokemonHelpUseCase, getTriviaQuestionUseCase, 
+  imageGenerationUseCase, orthographyCheckUseCase } from './use-cases';
+import { TriviaQuestionDto } from './dtos/trivia-question.dto';
 
 @Injectable()
 export class GeminiService {
@@ -40,5 +43,13 @@ export class GeminiService {
 
   imageGeneration(imageGenerationDto: ImageGenerationDto) {
     return imageGenerationUseCase(this.ai, imageGenerationDto);
+  }
+
+  getPokemonHelp(pokemonHelperDto: PokemonHelperDto) {
+    return getPokemonHelpUseCase(this.ai, pokemonHelperDto);
+  }
+
+  getTriviaQuestion(triviaQuestionDto: TriviaQuestionDto) {
+    return getTriviaQuestionUseCase(this.ai, triviaQuestionDto);
   }
 }
