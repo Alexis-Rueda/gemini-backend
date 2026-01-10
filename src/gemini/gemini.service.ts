@@ -1,11 +1,13 @@
 import { Injectable } from '@nestjs/common';
-import { GoogleGenAI } from '@google/genai';
-import { BasicPromptDto, OrthographyDto } from './dtos';
-import { basicPromptStreamUseCase, basicPromptUseCase, orthographyCheckUseCase } from './use-cases';
+import { Content, GoogleGenAI } from '@google/genai';
+import { BasicPromptDto, ChatPromptDto, OrthographyDto } from './dtos';
+import { basicPromptStreamUseCase, basicPromptUseCase, chatPromptStreamUseCase, orthographyCheckUseCase } from './use-cases';
 
 @Injectable()
 export class GeminiService {
   private ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+
+  private chatHistory = new Map<string, Content[]>();
 
   async basicPrompt(basicPromptDto: BasicPromptDto) {
     return basicPromptUseCase(this.ai, basicPromptDto);
@@ -17,5 +19,22 @@ export class GeminiService {
 
   async orthographyCheck(orthographyDto: OrthographyDto) {
     return orthographyCheckUseCase(this.ai, orthographyDto);
+  }
+
+  async chatStream(chatPromptDto: ChatPromptDto) {
+    const chatHistory = this.getChatHistory(chatPromptDto.chatId);
+    return chatPromptStreamUseCase(this.ai, chatPromptDto, {
+      history: chatHistory,
+    });
+  }
+
+  saveMessage(chatId: string, message: Content) {
+    const messages = this.getChatHistory(chatId);
+    messages.push(message);
+    this.chatHistory.set(chatId, messages);
+  }
+
+  getChatHistory(chatId: string) {
+    return structuredClone(this.chatHistory.get(chatId) ?? []);
   }
 }
