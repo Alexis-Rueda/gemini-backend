@@ -23,7 +23,7 @@ export const orthographyCheckUseCase = async (
         
         Si no hay errores, debes de retornar un mensaje de felicitaciones.
 
-        Ejemplo de salida:
+        Ejemplo de salida (sólo regresa el objeto JSON, nada más):
         {
           userScore: number,
           errors: string[], // ['error -> solución']
@@ -40,6 +40,6 @@ export const orthographyCheckUseCase = async (
     },
   });
 
-  return response.text;
+  return JSON.parse(response.text ?? '{}');
 
 }

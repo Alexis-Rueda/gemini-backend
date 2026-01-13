@@ -98,11 +98,6 @@ export class GeminiController {
     };
   }
 
-  @Post('orthography-check')
-  async orthographyCheck(@Body() orthographyDto: OrthographyDto) {
-    return this.geminiService.orthographyCheck(orthographyDto);
-  }
-
   @Post('pokemon-helper')
   getPokemonHelp(@Body() pokemonHelperDto: PokemonHelperDto) {
     return this.geminiService.getPokemonHelp(pokemonHelperDto);
@@ -111,5 +106,10 @@ export class GeminiController {
   @Get('trivia/question/:topic')
   getTriviaQuestion(@Param() triviaQuestionDto: TriviaQuestionDto) {
     return this.geminiService.getTriviaQuestion(triviaQuestionDto);
+  }
+
+  @Post('orthography-check')
+  async orthographyCheck(@Body() orthographyDto: OrthographyDto) {
+    return this.geminiService.orthographyCheck(orthographyDto);
   }
 }
