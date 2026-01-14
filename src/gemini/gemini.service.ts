@@ -1,12 +1,12 @@
 import { Injectable } from '@nestjs/common';
 import { Content, GoogleGenAI } from '@google/genai';
-import { BasicPromptDto, ChatPromptDto, ImageGenerationDto, OrthographyDto, PokemonHelperDto, ProsConsDiscusserDto } from './dtos';
+import { BasicPromptDto, ChatPromptDto, ImageGenerationDto, OrthographyDto, PokemonHelperDto, ProsConsDiscusserDto, TranslateDto, TriviaQuestionDto } from './dtos';
 import { basicPromptStreamUseCase, basicPromptUseCase, chatPromptStreamUseCase, 
   getPokemonHelpUseCase, getTriviaQuestionUseCase, 
   imageGenerationUseCase, orthographyCheckUseCase, 
   prosConsDiscusserUseCase,
-  prosConsStreamUseCase} from './use-cases';
-import { TriviaQuestionDto } from './dtos/trivia-question.dto';
+  prosConsStreamUseCase,
+  translateUseCase} from './use-cases';
 
 @Injectable()
 export class GeminiService {
@@ -63,6 +63,10 @@ export class GeminiService {
 
   async prosConsDiscusserStream({ prompt }: ProsConsDiscusserDto) {
     return await prosConsStreamUseCase(this.ai, { prompt });
+  }
+
+  async translate(translateDto: TranslateDto) {
+    return await translateUseCase(this.ai, translateDto);
   }
   
 }
