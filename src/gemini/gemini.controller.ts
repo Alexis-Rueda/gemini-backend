@@ -3,7 +3,7 @@ import { FilesInterceptor } from '@nestjs/platform-express';
 import type { Response } from 'express';
 
 import { GeminiService } from './gemini.service';
-import { BasicPromptDto, ChatPromptDto, ImageGenerationDto, OrthographyDto, PokemonHelperDto } from './dtos';
+import { BasicPromptDto, ChatPromptDto, ImageGenerationDto, OrthographyDto, PokemonHelperDto, ProsConsDiscusserDto } from './dtos';
 import { GenerateContentResponse } from '@google/genai';
 import { TriviaQuestionDto } from './dtos/trivia-question.dto';
 
@@ -112,4 +112,20 @@ export class GeminiController {
   async orthographyCheck(@Body() orthographyDto: OrthographyDto) {
     return this.geminiService.orthographyCheck(orthographyDto);
   }
+
+  @Post('pros-cons-discusser')
+  async prosConsDicusser(@Body() prosConsDiscusserDto: ProsConsDiscusserDto) {
+    return this.geminiService.prosConsDicusser(prosConsDiscusserDto);
+  }
+
+  @Post('pros-cons-discusser-steam')
+  async prosConsDiscusserStream(
+    @Body() prosConsDiscusserDto: ProsConsDiscusserDto,
+    @Res() res: Response,
+  ) {
+    const stream = await this.geminiService.prosConsDiscusserStream(prosConsDiscusserDto);
+
+    void this.outputStreamResponse(res, stream);
+  }
+  
 }

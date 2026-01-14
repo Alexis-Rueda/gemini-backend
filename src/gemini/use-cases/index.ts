@@ -5,3 +5,5 @@ export * from './get-pokemon-help.use-case';
 export * from './get-trivia-question.use-case';
 export * from './image-generation.use-case';
 export * from './orthography.use-case';
+export * from './pros-cons-discusser.use-case';
+export * from './pros-cons-stream.use-case';
