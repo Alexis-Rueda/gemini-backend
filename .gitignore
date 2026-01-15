@@ -16,6 +16,10 @@ lerna-debug.log*
 .DS_Store
 
 /public/ai-images/*.png
+/public/ai-audio/*.mp3
+/public/ai-audio/*.wav
+/public/ai-video/*.mp4
+/public/ai-video/*.mov
 
 # Tests
 /coverage

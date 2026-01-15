@@ -1,11 +1,15 @@
-import { Injectable } from '@nestjs/common';
+import * as path from 'path';
+import * as fs from 'fs';
+
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { Content, GoogleGenAI } from '@google/genai';
-import { BasicPromptDto, ChatPromptDto, ImageGenerationDto, OrthographyDto, PokemonHelperDto, ProsConsDiscusserDto, TranslateDto, TriviaQuestionDto } from './dtos';
+import { BasicPromptDto, ChatPromptDto, ImageGenerationDto, OrthographyDto, PokemonHelperDto, ProsConsDiscusserDto, TextToAudioDto, TranslateDto, TriviaQuestionDto } from './dtos';
 import { basicPromptStreamUseCase, basicPromptUseCase, chatPromptStreamUseCase, 
   getPokemonHelpUseCase, getTriviaQuestionUseCase, 
   imageGenerationUseCase, orthographyCheckUseCase, 
   prosConsDiscusserUseCase,
   prosConsStreamUseCase,
+  textToAudioUseCase,
   translateUseCase} from './use-cases';
 
 @Injectable()
@@ -67,6 +71,23 @@ export class GeminiService {
 
   async translate(translateDto: TranslateDto) {
     return await translateUseCase(this.ai, translateDto);
+  }
+  
+  async textToAudio(textToAudioDto: TextToAudioDto) {
+    return await textToAudioUseCase(this.ai, textToAudioDto);
+  }
+
+  async textToAudioGetter(fileId: string) {
+    const filePath = path.resolve(
+      __dirname,
+      '../../public/ai-audio/',
+      `${fileId}.wav`,
+    );
+
+    const wasFound = fs.existsSync(filePath);
+    if (!wasFound) throw new NotFoundException(`File ${fileId} not found`);
+
+    return filePath;
   }
   
 }

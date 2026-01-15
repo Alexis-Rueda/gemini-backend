@@ -3,7 +3,7 @@ import { FilesInterceptor } from '@nestjs/platform-express';
 import type { Response } from 'express';
 
 import { GeminiService } from './gemini.service';
-import { BasicPromptDto, ChatPromptDto, ImageGenerationDto, OrthographyDto, PokemonHelperDto, ProsConsDiscusserDto, TranslateDto } from './dtos';
+import { BasicPromptDto, ChatPromptDto, ImageGenerationDto, OrthographyDto, PokemonHelperDto, ProsConsDiscusserDto, TextToAudioDto, TranslateDto } from './dtos';
 import { GenerateContentResponse } from '@google/genai';
 import { TriviaQuestionDto } from './dtos/trivia-question.dto';
 
@@ -131,5 +131,25 @@ export class GeminiController {
   @Post('translate')
   async translateText(@Body() translateDto: TranslateDto) {
     return this.geminiService.translate(translateDto);
+  }
+
+  @Post('text-to-audio')
+  async textToAudio(
+    @Body() textToAudioDto: TextToAudioDto,
+  ) {
+    return this.geminiService.textToAudio(textToAudioDto);
+  }
+
+  @Get('text-to-audio/:fileId')
+  async textToAudioGetter(
+    @Res() res: Response,
+    @Param('fileId') fileId: string,
+  ) {
+    const filePath = await this.geminiService.textToAudioGetter(fileId);
+
+    res.setHeader('Content-Type','audio/wav');
+    res.status(HttpStatus.OK);
+    res.sendFile(filePath);
+
   }
 }
