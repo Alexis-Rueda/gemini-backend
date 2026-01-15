@@ -1,3 +1,4 @@
+export * from './audio-to-text.dto';
 export * from './basic-prompt.dto';
 export * from './chat-prompt.dto';
 export * from './image-generation.dto';

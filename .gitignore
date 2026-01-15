@@ -20,6 +20,7 @@ lerna-debug.log*
 /public/ai-audio/*.wav
 /public/ai-video/*.mp4
 /public/ai-video/*.mov
+/public/uploads/
 
 # Tests
 /coverage

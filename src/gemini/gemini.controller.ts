@@ -1,11 +1,12 @@
-import { Body, Controller, Get, HttpStatus, Param, Post, Res, UploadedFiles, UseInterceptors } from '@nestjs/common';
-import { FilesInterceptor } from '@nestjs/platform-express';
+import { Body, Controller, FileTypeValidator, Get, HttpStatus, MaxFileSizeValidator, Param, ParseFilePipe, Post, Res, UploadedFile, UploadedFiles, UseInterceptors } from '@nestjs/common';
+import { FileInterceptor, FilesInterceptor } from '@nestjs/platform-express';
 import type { Response } from 'express';
 
 import { GeminiService } from './gemini.service';
-import { BasicPromptDto, ChatPromptDto, ImageGenerationDto, OrthographyDto, PokemonHelperDto, ProsConsDiscusserDto, TextToAudioDto, TranslateDto } from './dtos';
+import { AudioToTextDto, BasicPromptDto, ChatPromptDto, ImageGenerationDto, OrthographyDto, PokemonHelperDto, ProsConsDiscusserDto, TextToAudioDto, TranslateDto } from './dtos';
 import { GenerateContentResponse } from '@google/genai';
 import { TriviaQuestionDto } from './dtos/trivia-question.dto';
+import { diskStorage } from 'multer';
 
 @Controller('gemini')
 export class GeminiController {
@@ -151,5 +152,33 @@ export class GeminiController {
     res.status(HttpStatus.OK);
     res.sendFile(filePath);
 
+  }
+
+   @Post('audio-to-text')
+  @UseInterceptors(
+    FileInterceptor('file', {
+      storage: diskStorage({
+        destination: './public/uploads',
+        filename: (req, file, callback) => {
+          const fileExtension = file.originalname.split('.').pop();
+          const fileName = `${ new Date().getTime() }.${ fileExtension }`;
+          return callback(null, fileName);
+        }
+      })
+    })
+  )
+  async audioToText(
+    @UploadedFile(
+      new ParseFilePipe({
+        validators: [
+          new MaxFileSizeValidator({ maxSize: 1000 * 1024 * 5, message: 'File is bigger than 5 mb ' }),
+          // new FileTypeValidator({ fileType: 'audio/*' })
+        ]  
+      })
+    ) file: Express.Multer.File,
+    @Body() audioToTextDto: AudioToTextDto
+  ) {
+    
+    return this.geminiService.audioToText(file, audioToTextDto);
   }
 }

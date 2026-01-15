@@ -3,8 +3,8 @@ import * as fs from 'fs';
 
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { Content, GoogleGenAI } from '@google/genai';
-import { BasicPromptDto, ChatPromptDto, ImageGenerationDto, OrthographyDto, PokemonHelperDto, ProsConsDiscusserDto, TextToAudioDto, TranslateDto, TriviaQuestionDto } from './dtos';
-import { basicPromptStreamUseCase, basicPromptUseCase, chatPromptStreamUseCase, 
+import { AudioToTextDto, BasicPromptDto, ChatPromptDto, ImageGenerationDto, OrthographyDto, PokemonHelperDto, ProsConsDiscusserDto, TextToAudioDto, TranslateDto, TriviaQuestionDto } from './dtos';
+import { audioToTextUseCase, basicPromptStreamUseCase, basicPromptUseCase, chatPromptStreamUseCase, 
   getPokemonHelpUseCase, getTriviaQuestionUseCase, 
   imageGenerationUseCase, orthographyCheckUseCase, 
   prosConsDiscusserUseCase,
@@ -88,6 +88,11 @@ export class GeminiService {
     if (!wasFound) throw new NotFoundException(`File ${fileId} not found`);
 
     return filePath;
+  }
+
+  async audioToText(audioFile: Express.Multer.File, audioToTextDto: AudioToTextDto) {
+    const { prompt } = audioToTextDto;
+    return await audioToTextUseCase(this.ai, { prompt, audioFile });
   }
   
 }
