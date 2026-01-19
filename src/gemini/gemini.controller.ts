@@ -99,6 +99,19 @@ export class GeminiController {
     };
   }
 
+  @Get('image-generation/:fileId')
+  async imageGenerationGetter(
+    @Res() res: Response,
+    @Param('fileId') fileId: string,
+  ) {
+    const filePath = await this.geminiService.getGeneratedImage(fileId);
+
+    res.setHeader('Content-Type','image/png');
+    res.status(HttpStatus.OK);
+    res.sendFile(filePath);
+
+  }
+
   @Post('pokemon-helper')
   getPokemonHelp(@Body() pokemonHelperDto: PokemonHelperDto) {
     return this.geminiService.getPokemonHelp(pokemonHelperDto);

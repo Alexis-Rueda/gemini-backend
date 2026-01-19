@@ -48,6 +48,19 @@ export class GeminiService {
     return imageGenerationUseCase(this.ai, imageGenerationDto);
   }
 
+  getGeneratedImage(fileId: string) {
+    const filePath = path.resolve(
+      __dirname,
+      '../../public/ai-images/',
+      `${fileId}.png`,
+    );
+
+    const wasFound = fs.existsSync(filePath);
+    if (!wasFound) throw new NotFoundException(`File ${fileId} not found`);
+
+    return filePath;
+  }
+
   getPokemonHelp(pokemonHelperDto: PokemonHelperDto) {
     return getPokemonHelpUseCase(this.ai, pokemonHelperDto);
   }
